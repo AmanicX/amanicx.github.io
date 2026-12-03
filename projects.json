@@ -3,42 +3,42 @@
     "type": "Project",
     "title": "Eva",
     "description": "A creative AI character and world studio, with local model support and native downloads.",
-    "url": "../eva/",
+    "url": "../projects/eva/",
     "keywords": ["chatbot", "characters", "world", "memory", "windows", "linux", "macos", "android", "download", "install"]
   },
   {
     "type": "Installation guide",
     "title": "Install Eva",
     "description": "Windows, macOS, Android, Linux AppImage, deb, rpm and Arch Linux AppImage setup.",
-    "url": "../eva/#install",
+    "url": "../projects/eva/#install",
     "keywords": ["setup", "download", "arch", "appimage", "apk", "model"]
   },
   {
     "type": "Project",
     "title": "Astra",
     "description": "A permission-aware desktop AI assistant with voice control and local history.",
-    "url": "../astra/",
+    "url": "../projects/astra/",
     "keywords": ["windows", "linux", "voice", "desktop", "assistant", "permission", "tools"]
   },
   {
     "type": "Installation guide",
     "title": "Install Astra",
     "description": "Windows installer, Linux AppImage and Fedora rpm from the preview release.",
-    "url": "../astra/#install",
+    "url": "../projects/astra/#install",
     "keywords": ["download", "setup", "pre-release", "webview2", "arch"]
   },
   {
     "type": "Project",
     "title": "Eva Linux",
     "description": "A script-based Arch Linux desktop setup with Niri and Noctalia; not an ISO.",
-    "url": "../eva-linux/",
+    "url": "../projects/eva-linux/",
     "keywords": ["wayland", "niri", "noctalia", "quickshell", "desktop", "wallpaper"]
   },
   {
     "type": "Installation guide",
     "title": "Install Eva Linux",
     "description": "Prerequisites, backups, reviewed install steps and upgrade guidance for Arch Linux.",
-    "url": "../eva-linux/#install",
+    "url": "../projects/eva-linux/#install",
     "keywords": ["arch", "setup", "installer", "clone", "backup", "upgrade", "curl"]
   }
 ]

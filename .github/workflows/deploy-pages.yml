@@ -30,7 +30,7 @@ jobs:
           mkdir -p _site
           cp index.html robots.txt sitemap.xml projects.json .nojekyll _site/
           cp -R assets _site/
-          cp -R eva astra eva-linux search apps _site/
+          cp -R projects search apps _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

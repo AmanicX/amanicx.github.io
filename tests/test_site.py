@@ -7,7 +7,8 @@ from urllib.parse import urlsplit, unquote
 from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = [ROOT / "index.html", *(ROOT / project / "index.html" for project in ("eva", "astra", "eva-linux", "search"))]
+PAGES = [ROOT / "index.html", ROOT / "search/index.html",
+         *(ROOT / "projects" / project / "index.html" for project in ("eva", "astra", "eva-linux"))]
 ALL_PAGES = [ROOT / "index.html", *sorted(ROOT.glob("**/index.html"))]
 
 
@@ -59,21 +60,25 @@ class SiteTests(unittest.TestCase):
         home = (ROOT / "index.html").read_text()
         self.assertIn("prefers-reduced-motion", home)
         self.assertIn("prefers-reduced-motion", (ROOT / "assets/pages.css").read_text())
-        self.assertIn("startViewTransition", home)
-        self.assertIn("startViewTransition", (ROOT / "assets/pages.js").read_text())
+        self.assertIn('html[data-mode="light"] .theme-control::before', home)
+        self.assertIn('html[data-mode="light"] .theme-control::before', (ROOT / "assets/pages.css").read_text())
+        for name in ("eva", "astra", "eva-linux"):
+            self.assertIn(f'href="projects/{name}/"', home)
+            self.assertFalse((ROOT / name / "index.html").exists(),
+                             "Project Pages reserves the top-level project URL")
+        self.assertNotIn("transform:translateY(-", (ROOT / "assets/pages.css").read_text())
         index = json.loads((ROOT / "projects.json").read_text())
         self.assertGreaterEqual(len(index), 6)
         for entry in index:
             self.assertTrue((ROOT / "search" / urlsplit(entry["url"]).path).resolve().exists())
-        self.assertNotIn("aur", (ROOT / "eva/index.html").read_text().lower())
+        self.assertNotIn("aur", (ROOT / "projects/eva/index.html").read_text().lower())
 
     def test_xml_and_deploy_manifest(self):
         ElementTree.parse(ROOT / "sitemap.xml")
         workflow = (ROOT / ".github/workflows/deploy-pages.yml").read_text()
-        for name in ("projects.json", "assets", "eva", "astra", "eva-linux", "search"):
+        for name in ("projects.json", "assets", "projects", "search"):
             self.assertIn(name, workflow)
-        for asset in ("eva-scene.svg", "astra-scene.svg"):
-            ElementTree.parse(ROOT / "assets" / asset)
+        self.assertFalse(list(ROOT.glob("assets/*-scene.svg")))
 
 
 if __name__ == "__main__":

@@ -2,7 +2,6 @@
   'use strict';
   var root = document.documentElement;
   var system = matchMedia('(prefers-color-scheme: dark)');
-  var reduced = matchMedia('(prefers-reduced-motion: reduce)');
   function applyTheme(mode) {
     root.dataset.mode = mode;
     root.dataset.theme = mode === 'system' ? (system.matches ? 'dark' : 'light') : mode;
@@ -13,8 +12,7 @@
   }
   function changeTheme(mode) {
     if (mode === root.dataset.mode && (mode !== 'system' || root.dataset.theme === (system.matches ? 'dark' : 'light'))) return;
-    if (document.startViewTransition && !reduced.matches) document.startViewTransition(function () { applyTheme(mode); });
-    else applyTheme(mode);
+    applyTheme(mode);
   }
   applyTheme(root.dataset.mode || 'system');
   document.querySelectorAll('[data-set-theme]').forEach(function (button) {
@@ -37,14 +35,6 @@
   menu.querySelectorAll('a').forEach(function (link) { link.addEventListener('click',closeMenu); });
   document.addEventListener('keydown', function (event) { if (event.key === 'Escape' && !menu.hidden) { closeMenu(); toggle.focus(); } });
   document.addEventListener('click', function (event) { if (!menu.hidden && !event.target.closest('.site-header')) closeMenu(); });
-  root.classList.add('js');
-  var items = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window && !reduced.matches) {
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) { if (entry.isIntersecting) { entry.target.classList.add('in-view'); observer.unobserve(entry.target); } });
-    }, { threshold:.08, rootMargin:'0px 0px -30px 0px' });
-    items.forEach(function (item) { observer.observe(item); });
-  } else items.forEach(function (item) { item.classList.add('in-view'); });
   document.querySelectorAll('[data-copy]').forEach(function (button) {
     button.addEventListener('click', function () {
       var text = button.closest('.code-block').querySelector('code').textContent;
