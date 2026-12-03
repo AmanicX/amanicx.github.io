@@ -66,6 +66,11 @@ class SiteTests(unittest.TestCase):
             self.assertIn(f'href="projects/{name}/"', home)
             self.assertFalse((ROOT / name / "index.html").exists(),
                              "Project Pages reserves the top-level project URL")
+        self.assertNotIn("showcase-stage", home)
+        self.assertNotIn("product-preview", home)
+        self.assertIn('class="project-linux-image"', home)
+        for name in ("eva", "astra"):
+            self.assertNotIn("product-preview", (ROOT / "projects" / name / "index.html").read_text())
         self.assertNotIn("transform:translateY(-", (ROOT / "assets/pages.css").read_text())
         index = json.loads((ROOT / "projects.json").read_text())
         self.assertGreaterEqual(len(index), 6)
