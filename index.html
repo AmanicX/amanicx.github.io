@@ -51,6 +51,9 @@
     .lead { color:var(--muted); font-size:clamp(1rem,1.7vw,1.2rem); max-width:640px; }
     .button { display:inline-flex; align-items:center; justify-content:center; gap:14px; min-height:52px; padding:0 23px; border:1px solid transparent; border-radius:10px; font-size:.9rem; font-weight:740; transition:transform .2s,background .2s,border-color .2s,box-shadow .2s; }
     .button:hover { transform:translateY(-3px); }
+    .button:active { transform:translateY(0) scale(.97); }
+    .button .arrow,.button span[aria-hidden="true"] { display:inline-block; transition:transform .35s cubic-bezier(.2,.8,.2,1); }
+    .button:hover .arrow,.button:hover span[aria-hidden="true"] { transform:translate(3px,-3px); }
     .button.primary { background:var(--red); color:#fff; box-shadow:0 10px 35px #d9154440; }
     .button.primary:hover { background:#ad1035; box-shadow:0 14px 44px #d9154460; }
     .button.secondary { border-color:var(--line); background:var(--surface); }
@@ -58,20 +61,28 @@
     .arrow { font-size:1.25em; line-height:1; }
     /* Floating capsule navigation, like the reference's compact header. */
     .header-shell { position:fixed; z-index:50; top:18px; left:0; right:0; pointer-events:none; }
-    .header { pointer-events:auto; width:min(1190px,calc(100% - 32px)); min-height:68px; margin:auto; padding:8px 10px 8px 13px; border:1px solid var(--line); border-radius:18px; display:flex; align-items:center; gap:24px; background:color-mix(in srgb,var(--surface) 87%,transparent); box-shadow:0 12px 40px var(--shadow); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); }
+    .header { pointer-events:auto; width:min(1190px,calc(100% - 32px)); min-height:68px; margin:auto; padding:8px 10px 8px 13px; border:1px solid var(--line); border-radius:18px; display:flex; align-items:center; gap:24px; background:color-mix(in srgb,var(--surface) 87%,transparent); box-shadow:0 12px 40px var(--shadow); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); transition:background .4s,border-color .4s,box-shadow .4s; }
     .brand { display:inline-flex; align-items:center; gap:11px; white-space:nowrap; font-size:.94rem; letter-spacing:-.035em; font-weight:820; }
     .brand .logo { width:44px; height:44px; border-radius:11px; }
     .theme-logo .light-logo { display:none; }
     html[data-theme="light"] .theme-logo .dark-logo { display:none; }
     html[data-theme="light"] .theme-logo .light-logo { display:block; }
     .header nav { display:flex; gap:28px; margin-left:auto; font-size:.82rem; color:var(--muted); font-weight:650; }
+    .header nav a { position:relative; transition:color .3s; }
+    .header nav a::after { content:""; position:absolute; height:2px; left:0; right:0; bottom:-7px; background:var(--red); transform:scaleX(0); transform-origin:left; transition:transform .35s cubic-bezier(.2,.8,.2,1); }
+    .header nav a:hover::after,.header nav a:focus-visible::after { transform:scaleX(1); }
     .header nav a:hover, footer a:hover { color:var(--red-soft); }
+    footer a { transition:color .3s; }
     .header-actions { display:flex; align-items:center; gap:10px; }
     .theme-control { display:flex; gap:2px; padding:4px; border:1px solid var(--line); border-radius:10px; }
-    .theme-control button { min-height:35px; padding:0 9px; border:0; border-radius:7px; color:var(--muted); background:transparent; font-size:.72rem; font-weight:700; }
-    .theme-control button[aria-pressed="true"] { background:var(--red); color:#fff; }
+    .theme-control button { min-height:35px; padding:0 9px; border:0; border-radius:7px; color:var(--muted); background:transparent; font-size:.72rem; font-weight:700; transition:background .35s,color .35s,transform .35s; }
+    .theme-control button:hover { color:var(--red-soft); transform:translateY(-2px); }
+    .theme-control button[aria-pressed="true"] { background:var(--red); color:#fff; box-shadow:0 2px 12px #c7214640; }
+    .theme-control button[aria-pressed="true"]:hover { color:#fff; }
     .header .button { min-height:43px; padding:0 16px; }
-    .menu-button { display:none; background:transparent; color:var(--ink); border:1px solid var(--line); border-radius:9px; min-width:42px; min-height:42px; font-size:1.3rem; }
+    .menu-button { display:none; background:transparent; color:var(--ink); border:1px solid var(--line); border-radius:9px; min-width:42px; min-height:42px; font-size:1.3rem; transition:background .3s,transform .3s; }
+    .menu-button:hover { background:var(--surface-2); transform:scale(1.04); }
+    .menu-button[aria-expanded="true"] { transform:rotate(90deg); }
     .mobile-menu { display:none; }
     .scroll-line { position:fixed; top:0; left:0; z-index:70; height:3px; width:100%; transform:scaleX(0); transform-origin:left; background:var(--red); pointer-events:none; }
     /* Depth 0 background, depth 1 glow, depth 2 orbit, depth 3 brand object, depth 4 copy. */
@@ -91,11 +102,17 @@
     .hero-art::before { content:""; position:absolute; inset:12% 8% 6%; border-radius:50%; background:var(--red); opacity:.28; filter:blur(95px); }
     .hero-logo { width:clamp(175px,23vw,290px); margin:0 auto; position:relative; animation:float 9s ease-in-out infinite; filter:drop-shadow(0 28px 55px var(--shadow)); }
     .hero-logo img { width:100%; border-radius:24%; }
+    .hero-logo img,.brand img { transition:transform .55s cubic-bezier(.2,.8,.2,1),filter .5s; }
+    .hero-logo:hover img { transform:rotate(-4deg) scale(1.04); }
+    .brand:hover img { transform:rotate(-8deg) scale(1.08); }
     .orbit-label { position:absolute; top:27%; padding:10px 15px; border:1px solid var(--line); border-radius:100px; background:var(--surface); color:var(--muted); font-size:.77rem; font-weight:700; box-shadow:0 12px 26px var(--shadow); }
     .orbit-label.left { left:8%; transform:rotate(-7deg); }
     .orbit-label.right { right:8%; transform:rotate(7deg); }
+    .orbit-label { animation:label-float 8s ease-in-out infinite; }
+    .orbit-label.right { animation-delay:-4s; }
     .hero-bottom { display:flex; align-items:center; justify-content:space-between; gap:20px; margin-top:24px; padding-top:22px; border-top:1px solid var(--line); font-size:.75rem; color:var(--muted); text-transform:uppercase; letter-spacing:.13em; font-weight:700; }
     @keyframes float { 0%,100% { transform:translateY(0) rotate(-1deg); } 50% { transform:translateY(-14px) rotate(1deg); } }
+    @keyframes label-float { 0%,100% { translate:0 0; } 50% { translate:0 -9px; } }
     /* Intro section: offset editorial typography with atmospheric depth. */
     .intro { position:relative; padding:145px 0 170px; overflow:hidden; }
     .intro::before { content:"03 / 03"; position:absolute; top:100px; right:6%; font-size:clamp(8rem,23vw,25rem); font-weight:900; letter-spacing:-.1em; line-height:1; color:var(--red); opacity:.045; pointer-events:none; }
@@ -106,23 +123,33 @@
     .stats { display:flex; gap:40px; margin-top:40px; padding-top:26px; border-top:1px solid var(--line); }
     .stats strong { display:block; font-size:2.4rem; letter-spacing:-.07em; line-height:1; }
     .stats small { color:var(--muted); font-size:.79rem; }
+    .updates { position:relative; padding:50px 0 100px; }
+    .updates h2 { font-size:clamp(2.3rem,4vw,4.2rem); margin:18px 0 24px; }
+    .update-card { display:grid; grid-template-columns:1fr auto; align-items:center; gap:22px; padding:32px 36px; background:var(--surface); border:1px solid var(--line); border-radius:20px; box-shadow:0 20px 50px var(--shadow); transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .4s,background .4s; }
+    .update-card:hover { transform:translateY(-5px); border-color:var(--red); }
+    .update-card h3 { font-size:clamp(1.3rem,2.5vw,2.1rem); letter-spacing:-.04em; margin:10px 0; line-height:1.2; overflow-wrap:anywhere; }
+    .update-card p { margin:0; color:var(--muted); font-size:.84rem; }
+    .update-card .eyebrow { font-size:.68rem; }
     /* Sticky project showcase: scrolling changes the active visual without trapping native scrolling. */
     .showcase { position:relative; padding:0 0 100px; }
     .showcase-heading { padding-bottom:54px; }
     .showcase-heading h2 { margin:15px 0 20px; max-width:750px; }
     .showcase-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:6vw; }
     .showcase-stage { position:sticky; top:115px; height:min(650px,calc(100vh - 145px)); min-height:460px; overflow:hidden; border:1px solid var(--line); border-radius:25px; background:var(--surface); box-shadow:0 35px 80px var(--shadow); }
-    .stage-ambient { position:absolute; inset:0; z-index:0; background:radial-gradient(ellipse at 50% 25%,#e3264b48,transparent 65%); }
-    .stage-ring { position:absolute; width:90%; aspect-ratio:1; top:-35%; left:5%; border-radius:50%; border:1px solid #e6265050; box-shadow:0 0 100px #dc204031 inset; }
-    .stage-panel { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; padding:clamp(18px,4vw,45px); opacity:0; transform:translateY(22px) scale(.96); transition:opacity .5s,transform .6s; pointer-events:none; }
+    .stage-ambient { position:absolute; inset:0; z-index:0; background:radial-gradient(ellipse at 50% 25%,#e3264b48,transparent 65%); animation:stage-glow 9s ease-in-out infinite alternate; }
+    .stage-ring { position:absolute; width:90%; aspect-ratio:1; top:-35%; left:5%; border-radius:50%; border:1px solid #e6265050; box-shadow:0 0 100px #dc204031 inset; animation:stage-glow 12s ease-in-out infinite alternate; }
+    @keyframes stage-glow { from { transform:scale(.93); opacity:.55; } to { transform:scale(1.09); opacity:1; } }
+    .stage-panel { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; padding:clamp(18px,4vw,45px); opacity:0; transform:translateY(25px) scale(.965); transition:opacity .75s ease,transform .85s cubic-bezier(.2,.8,.2,1); pointer-events:none; }
     .stage-panel.active { opacity:1; transform:none; pointer-events:auto; }
     .stage-top { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:16px; font-size:.72rem; letter-spacing:.15em; font-weight:800; text-transform:uppercase; color:var(--muted); }
     .stage-top b { color:var(--red-soft); font-size:.8rem; }
-    .screen { border:1px solid var(--line); border-radius:14px; overflow:hidden; background:#161218; box-shadow:0 20px 35px #0006; }
+    .screen { border:1px solid var(--line); border-radius:14px; overflow:hidden; background:#161218; box-shadow:0 20px 35px #0006; transition:transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .6s; }
+    .showcase-stage:hover .stage-panel.active .screen { transform:translateY(-6px) scale(1.018); box-shadow:0 30px 50px #0008; }
     .screen-bar { display:flex; align-items:center; gap:5px; height:30px; padding:0 13px; border-bottom:1px solid #ffffff24; background:#26151c; }
     .screen-bar i { display:block; width:7px; height:7px; border-radius:50%; background:#df5974; }
     .screen-bar i:nth-child(2) { opacity:.6; }.screen-bar i:nth-child(3) { opacity:.35; }
-    .screen img { width:100%; aspect-ratio:16/9; object-fit:cover; }
+    .screen img { width:100%; aspect-ratio:16/9; object-fit:cover; transform:scale(1.04); transition:transform 1.15s cubic-bezier(.2,.8,.2,1); }
+    .stage-panel.active .screen img { transform:scale(1); }
     .stage-foot { display:flex; align-items:center; justify-content:space-between; padding-top:18px; font-size:.86rem; color:var(--muted); gap:12px; }
     .stage-foot img { width:37px; height:37px; object-fit:contain; border-radius:9px; }
     .stage-foot strong { margin-right:auto; color:var(--ink); }
@@ -136,6 +163,8 @@
     .project-links { display:flex; gap:14px; flex-wrap:wrap; }
     .project-links a { display:inline-flex; align-items:center; gap:7px; font-size:.85rem; font-weight:750; color:var(--red-soft); min-height:44px; }
     .project-links a:hover { text-decoration:underline; text-underline-offset:4px; }
+    .project-links a span { display:inline-block; transition:transform .3s; }
+    .project-links a:hover span { transform:translate(4px,-4px); }
     .project-links a + a { color:var(--ink); }
     .mobile-screen { display:none; }
     /* Manifesto: overlapping panel / pull-quote treatment. */
@@ -163,12 +192,18 @@
     .js .reveal { opacity:0; transform:translateY(30px); transition:opacity .85s ease,transform .85s cubic-bezier(.2,.7,.2,1); }
     .js .reveal.in-view { opacity:1; transform:none; }
     .js .reveal[data-delay="1"] { transition-delay:.12s; } .js .reveal[data-delay="2"] { transition-delay:.24s; }
+    ::view-transition-old(root) { animation:theme-out .38s ease both; }
+    ::view-transition-new(root) { animation:theme-in .48s ease both; }
+    @keyframes theme-out { to { opacity:0; } }
+    @keyframes theme-in { from { opacity:0; } }
+    @keyframes menu-in { from { opacity:0; transform:translateY(-10px) scale(.98); } to { opacity:1; transform:none; } }
     @media(max-width:1000px) { .showcase-layout { gap:4vw; } }
     @media(max-width:920px) {
       .header nav { display:none; } .header-actions { margin-left:auto; }
       .header .theme-control,.header .button { display:none; } .menu-button { display:block; }
       .mobile-menu { position:absolute; top:calc(100% + 8px); left:16px; right:16px; padding:18px; background:var(--surface); border:1px solid var(--line); border-radius:13px; box-shadow:0 20px 50px var(--shadow); }
       .mobile-menu:not([hidden]) { display:block; }
+      .mobile-menu:not([hidden]) { animation:menu-in .32s cubic-bezier(.2,.8,.2,1) both; }
       .mobile-menu nav { display:grid; } .mobile-menu nav a { padding:12px; border-bottom:1px solid var(--line); font-weight:700; }
       .mobile-menu .theme-control { margin-top:16px; justify-content:space-between; }
       .mobile-menu .theme-control button { flex:1; min-height:42px; }
@@ -185,16 +220,20 @@
       .orbit-label { font-size:.65rem; padding:7px 9px; top:70%; }
       .orbit-label.left { left:0; } .orbit-label.right { right:0; }
       .hero-bottom { font-size:.63rem; letter-spacing:.08em; }
+      .updates { padding:25px 0 75px; }.update-card { grid-template-columns:1fr; padding:26px; }.update-card .button { justify-self:start; }
       .intro { padding:85px 0; }.intro-grid,.manifesto-grid { grid-template-columns:1fr; gap:20px; }.intro-copy { padding:0; }
       .showcase-heading { padding-bottom:0; }.showcase-layout { display:block; }.showcase-stage { display:none; }
       .project { min-height:0; padding:55px 0; }.project h3 { font-size:3.5rem; }
       .mobile-screen { display:block; margin:6px 0 22px; border:1px solid var(--line); border-radius:12px; overflow:hidden; box-shadow:0 20px 40px var(--shadow); }
       .mobile-screen img { width:100%; aspect-ratio:16/9; object-fit:cover; }
+      .mobile-screen img { transition:transform .75s cubic-bezier(.2,.8,.2,1); }
+      .mobile-screen:hover img { transform:scale(1.04); }
       .manifesto { padding:85px 0; }.closing { padding:95px 0 65px; }
     }
     @media(max-width:410px) { .brand span:last-child { max-width:115px; white-space:normal; line-height:1.05; } .hero-bottom span:last-child { text-align:right; } }
     @media(prefers-reduced-motion:reduce) {
       *,*::before,*::after { animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; scroll-behavior:auto!important; }
+      ::view-transition-old(root),::view-transition-new(root) { animation-duration:.01ms!important; }
       .js .reveal { opacity:1; transform:none; }
     }
   </style>
@@ -208,7 +247,7 @@
         <span class="theme-logo" aria-hidden="true"><img class="logo dark-logo" src="assets/logo-dark.webp" alt=""><img class="logo light-logo" src="assets/logo-light.webp" alt=""></span>
         <span>Amanic Ecosystem</span>
       </a>
-      <nav aria-label="Main navigation"><a href="#projects">Projects</a><a href="#philosophy">Philosophy</a><a href="#about">About</a></nav>
+      <nav aria-label="Main navigation"><a href="#projects">Projects</a><a href="#latest">Latest</a><a href="search/">Search</a><a href="#philosophy">Philosophy</a></nav>
       <div class="header-actions">
         <div class="theme-control" role="group" aria-label="Color theme">
           <button type="button" data-set-theme="dark" aria-pressed="false">Dark</button>
@@ -220,7 +259,7 @@
       </div>
     </header>
     <div class="mobile-menu" id="mobile-menu" hidden>
-      <nav aria-label="Mobile navigation"><a href="#projects">Projects</a><a href="#philosophy">Philosophy</a><a href="#about">About</a><a href="https://github.com/AmanicX">GitHub ↗</a></nav>
+      <nav aria-label="Mobile navigation"><a href="#projects">Projects</a><a href="#latest">Latest push</a><a href="search/">Search</a><a href="#philosophy">Philosophy</a><a href="https://github.com/AmanicX">GitHub ↗</a></nav>
       <div class="theme-control" role="group" aria-label="Color theme">
         <button type="button" data-set-theme="dark" aria-pressed="false">Dark</button>
         <button type="button" data-set-theme="light" aria-pressed="false">Light</button>
@@ -253,6 +292,15 @@
       </div>
       <div class="wrap hero-bottom" data-depth="5"><span>01 — A different kind of software</span><span>Scroll to discover ↓</span></div>
     </section>
+    <!-- Latest commit across the three repositories, loaded from the public GitHub API. -->
+    <section class="updates" id="latest" aria-labelledby="latest-title">
+      <div class="wrap"><span class="eyebrow reveal">From the repositories</span><h2 class="reveal" id="latest-title">The latest push.</h2>
+        <div class="update-card reveal" id="latest-card" aria-live="polite">
+          <div><span class="eyebrow" id="latest-repo">Checking GitHub</span><h3 id="latest-message">Finding the latest update across Eva, Astra and Eva Linux…</h3><p id="latest-date">Live repository activity</p></div>
+          <a class="button secondary" id="latest-link" href="https://github.com/AmanicX" target="_blank" rel="noopener noreferrer">View on GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
     <section class="intro" id="about" aria-labelledby="intro-title">
       <div class="wrap intro-grid">
         <div data-depth="4"><span class="eyebrow reveal">The idea</span><h2 class="reveal" data-delay="1" id="intro-title">One vision.<br><span>Three worlds.</span></h2></div>
@@ -272,12 +320,12 @@
             <div class="stage-ambient" data-depth="1"></div><div class="stage-ring" data-depth="2"></div>
             <div class="stage-panel active" data-stage="eva">
               <div class="stage-top"><span>01 / Creative space</span><b>Eva</b></div>
-              <div class="screen"><div class="screen-bar"><i></i><i></i><i></i></div><img src="assets/eva.webp" alt="" width="1280" height="662"></div>
+              <div class="screen"><div class="screen-bar"><i></i><i></i><i></i></div><img src="assets/eva-scene.svg" alt="" width="1280" height="720"></div>
               <div class="stage-foot"><img src="assets/eva-icon.webp" alt=""><strong>Eva</strong><span>Character &amp; world studio</span></div>
             </div>
             <div class="stage-panel" data-stage="astra">
               <div class="stage-top"><span>02 / Everyday intelligence</span><b>Astra</b></div>
-              <div class="screen"><div class="screen-bar"><i></i><i></i><i></i></div><img src="assets/astra.webp" alt="" width="1200" height="630"></div>
+              <div class="screen"><div class="screen-bar"><i></i><i></i><i></i></div><img src="assets/astra-scene.svg" alt="" width="1280" height="720"></div>
               <div class="stage-foot"><img src="assets/astra-icon.webp" alt=""><strong>Astra</strong><span>Desktop assistant</span></div>
             </div>
             <div class="stage-panel" data-stage="eva-linux">
@@ -290,18 +338,18 @@
             <article class="project" data-project="eva">
               <div class="project-number"><span>01 / Eva</span><span>Creative space</span></div>
               <h3 class="reveal">Meet<br>your muse.</h3>
-              <div class="mobile-screen"><img src="assets/eva.webp" alt="Eva AI character studio preview" loading="lazy" width="1280" height="662"></div>
+              <div class="mobile-screen"><img src="assets/eva-scene.svg" alt="Illustration of Eva's character and world studio" loading="lazy" width="1280" height="720"></div>
               <p class="reveal">Build AI characters, shape evolving worlds and hold conversations that remember. Eva gives you a creative studio with your choice of AI provider, including local models.</p>
               <div class="tags reveal"><span>Character studio</span><span>World building</span><span>Bring your own model</span></div>
-              <div class="project-links reveal"><a href="https://github.com/AmanicX/eva" target="_blank" rel="noopener noreferrer">Explore Eva <span aria-hidden="true">↗</span></a><a href="https://github.com/AmanicX/eva/releases" target="_blank" rel="noopener noreferrer">Get the app <span aria-hidden="true">↗</span></a></div>
+              <div class="project-links reveal"><a href="eva/">Explore Eva <span aria-hidden="true">↗</span></a><a href="eva/#install">Get the app <span aria-hidden="true">↗</span></a></div>
             </article>
             <article class="project" data-project="astra">
               <div class="project-number"><span>02 / Astra</span><span>Everyday intelligence</span></div>
               <h3 class="reveal">A little help.<br>A lot of control.</h3>
-              <div class="mobile-screen"><img src="assets/astra.webp" alt="Astra desktop assistant preview" loading="lazy" width="1200" height="630"></div>
+              <div class="mobile-screen"><img src="assets/astra-scene.svg" alt="Illustration of Astra's desktop assistant and permission controls" loading="lazy" width="1280" height="720"></div>
               <p class="reveal">A local-first desktop assistant that can help with real work on Windows and Linux. Voice, system tools and a native permission engine keep consequential actions in your hands.</p>
               <div class="tags reveal"><span>Desktop AI</span><span>Voice</span><span>Permission-aware</span></div>
-              <div class="project-links reveal"><a href="https://github.com/AmanicX/astra" target="_blank" rel="noopener noreferrer">Explore Astra <span aria-hidden="true">↗</span></a><a href="https://github.com/AmanicX/astra/releases" target="_blank" rel="noopener noreferrer">View releases <span aria-hidden="true">↗</span></a></div>
+              <div class="project-links reveal"><a href="astra/">Explore Astra <span aria-hidden="true">↗</span></a><a href="astra/#install">View releases <span aria-hidden="true">↗</span></a></div>
             </article>
             <article class="project" data-project="eva-linux">
               <div class="project-number"><span>03 / Eva Linux</span><span>Your own workspace</span></div>
@@ -309,7 +357,7 @@
               <div class="mobile-screen"><img src="assets/eva-linux.webp" alt="Eva Linux desktop preview" loading="lazy" width="1280" height="720"></div>
               <p class="reveal">Turn an existing Arch Linux installation into a considered Wayland workspace. Niri, Noctalia and developer tools come together in a modular desktop setup—not a separate ISO.</p>
               <div class="tags reveal"><span>Arch Linux</span><span>Niri + Wayland</span><span>Modular setup</span></div>
-              <div class="project-links reveal"><a href="https://github.com/AmanicX/eva-linux" target="_blank" rel="noopener noreferrer">Explore Eva Linux <span aria-hidden="true">↗</span></a><a href="https://github.com/AmanicX/eva-linux#readme" target="_blank" rel="noopener noreferrer">Setup guide <span aria-hidden="true">↗</span></a></div>
+              <div class="project-links reveal"><a href="eva-linux/">Explore Eva Linux <span aria-hidden="true">↗</span></a><a href="eva-linux/#install">Setup guide <span aria-hidden="true">↗</span></a></div>
             </article>
           </div>
         </div>
@@ -329,7 +377,7 @@
       <div class="wrap"><span class="eyebrow reveal">Your next chapter starts here</span><h2 class="reveal" id="closing-title">Find your kind of<br><span style="color:var(--red-soft)">independence.</span></h2><p class="lead reveal" data-delay="1">Take a closer look at the code, the releases and the ideas behind the Amanic Ecosystem.</p><a class="button primary reveal" data-delay="2" href="https://github.com/AmanicX" target="_blank" rel="noopener noreferrer">Visit AmanicX on GitHub <span aria-hidden="true">↗</span></a></div>
     </section>
   </main>
-  <footer><div class="wrap"><div class="footer-grid"><div><a class="brand" href="#top"><span class="theme-logo" aria-hidden="true"><img class="logo dark-logo" src="assets/logo-dark.webp" alt=""><img class="logo light-logo" src="assets/logo-light.webp" alt=""></span><span>Amanic Ecosystem</span></a><p>Independent software for imagination, agency and a more personal computer.</p></div><nav aria-label="Footer navigation"><a href="#projects">Projects</a><a href="https://github.com/AmanicX/eva">Eva</a><a href="https://github.com/AmanicX/astra">Astra</a><a href="https://github.com/AmanicX/eva-linux">Eva Linux</a><a href="https://github.com/AmanicX">GitHub</a></nav></div><div class="copyright">© 2026 Amanic Ecosystem · Made to be explored.</div></div></footer>
+  <footer><div class="wrap"><div class="footer-grid"><div><a class="brand" href="#top"><span class="theme-logo" aria-hidden="true"><img class="logo dark-logo" src="assets/logo-dark.webp" alt=""><img class="logo light-logo" src="assets/logo-light.webp" alt=""></span><span>Amanic Ecosystem</span></a><p>Independent software for imagination, agency and a more personal computer.</p></div><nav aria-label="Footer navigation"><a href="#projects">Projects</a><a href="search/">Search</a><a href="eva/">Eva</a><a href="astra/">Astra</a><a href="eva-linux/">Eva Linux</a><a href="https://github.com/AmanicX">GitHub</a></nav></div><div class="copyright">© 2026 Amanic Ecosystem · Made to be explored.</div></div></footer>
   <script>
     (function () {
       'use strict';
@@ -345,15 +393,23 @@
           button.setAttribute('aria-pressed', String(button.dataset.setTheme === mode));
         });
       }
+      function transitionTheme(mode) {
+        if (mode === root.dataset.mode && (mode !== 'system' || root.dataset.theme === (system.matches ? 'dark' : 'light'))) return;
+        if (!reduced.matches && document.startViewTransition) {
+          document.startViewTransition(function () { applyTheme(mode); });
+        } else {
+          applyTheme(mode);
+        }
+      }
       applyTheme(root.dataset.mode || 'system');
       document.querySelectorAll('[data-set-theme]').forEach(function (button) {
         button.addEventListener('click', function () {
           var mode = button.dataset.setTheme;
           try { localStorage.setItem('amanic-theme', mode); } catch (_) {}
-          applyTheme(mode);
+          transitionTheme(mode);
         });
       });
-      system.addEventListener('change', function () { if (root.dataset.mode === 'system') applyTheme('system'); });
+      system.addEventListener('change', function () { if (root.dataset.mode === 'system') transitionTheme('system'); });
 
       var menu = document.getElementById('mobile-menu');
       var toggle = document.querySelector('.menu-button');
@@ -405,6 +461,38 @@
       addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive:true });
       addEventListener('resize', onScroll, { passive:true });
       onScroll();
+      // Use commit timestamps, not repo activity timestamps, to choose the newest push.
+      var repos = ['eva','astra','eva-linux'];
+      var controller = new AbortController();
+      var timeout = setTimeout(function () { controller.abort(); }, 9000);
+      Promise.allSettled(repos.map(function (repo) {
+        return fetch('https://api.github.com/repos/AmanicX/' + repo + '/commits?per_page=1', {
+          signal:controller.signal, headers:{ Accept:'application/vnd.github+json' }
+        }).then(function (response) {
+          if (!response.ok) throw Error('GitHub unavailable');
+          return response.json();
+        }).then(function (commits) {
+          if (!Array.isArray(commits) || !commits[0]) throw Error('No commits');
+          return { repo:repo, commit:commits[0] };
+        });
+      })).then(function (results) {
+        clearTimeout(timeout);
+        var latest = results.filter(function (r) { return r.status === 'fulfilled'; })
+          .map(function (r) { return r.value; })
+          .sort(function (a,b) { return Date.parse(b.commit.commit.committer.date) - Date.parse(a.commit.commit.committer.date); })[0];
+        if (!latest) {
+          document.getElementById('latest-repo').textContent = 'Live feed unavailable';
+          document.getElementById('latest-message').textContent = 'GitHub could not be reached. See the repositories for their newest updates.';
+          document.getElementById('latest-date').textContent = 'Try again later';
+          return;
+        }
+        var partial = results.some(function (r) { return r.status === 'rejected'; });
+        document.getElementById('latest-repo').textContent = (partial ? 'Latest available · ' : '') + (latest.repo === 'eva-linux' ? 'Eva Linux' : latest.repo === 'eva' ? 'Eva' : 'Astra');
+        document.getElementById('latest-message').textContent = latest.commit.commit.message.split('\n')[0];
+        var stamp = latest.commit.commit.committer.date;
+        document.getElementById('latest-date').textContent = 'Committed ' + new Intl.DateTimeFormat('en', { dateStyle:'long', timeStyle:'short', timeZone:'UTC' }).format(new Date(stamp)) + ' UTC · ' + (partial ? 'Some repositories could not be checked' : 'Live from GitHub');
+        document.getElementById('latest-link').href = 'https://github.com/AmanicX/' + latest.repo + '/commit/' + latest.commit.sha;
+      });
     }());
   </script>
 </body>
